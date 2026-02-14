@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Natalie 💕</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ff758c, #ffb199);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 0 0 15px rgba(255,255,255,0.7);
+}
+
+p {
+    font-size: 1.3rem;
+    color: white;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+}
+
+#yesBtn {
+    background-color: white;
+    color: #ff4e88;
+    font-weight: bold;
+}
+
+#noBtn {
+    background-color: #ff4e88;
+    color: white;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Natalie 💖</h1>
+<p>I have something really important to ask you...</p>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 🥺💕</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+
+let scale = 1;
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff758c,#ff7eb3);">
+            <h1 style="font-size:4rem;color:white;">
+            I LOVE YOU 💖
+            </h1>
+            <p style="font-size:1.8rem;color:white;">
+            Like… a lot. <br>
+            More than words. <br>
+            More than this website. 🥹
+            </p>
+        </div>
+    `;
+});
+
+noBtn.addEventListener("click", () => {
+    scale += 0.4;
+    yesBtn.style.transform = "scale(" + scale + ")";
+    
+    if (scale > 5) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100vw";
+        yesBtn.style.height = "100vh";
+        yesBtn.style.borderRadius = "0";
+        yesBtn.style.fontSize = "4rem";
+        yesBtn.innerText = "You know you love me 😌💖";
+    }
+});
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
